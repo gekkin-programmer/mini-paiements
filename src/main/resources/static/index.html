@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Paiements</title>
+  <meta name="description" content="Mini systeme de paiement : comptes, soldes, paiements idempotents et historique.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('mp.theme');
+        if (theme === 'dark') document.documentElement.classList.add('dark');
+        var lang = localStorage.getItem('mp.lang');
+        if (lang === 'en' || lang === 'fr') document.documentElement.lang = lang;
+      } catch (e) { /* stockage indisponible */ }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/app.js"></script>
+  <script defer src="/assets/agentation.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#view">Aller au contenu</a>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navigation principale">
+      <a class="brand" href="/" data-link>
+        <span class="brand-text">
+          <strong>Mini Paiements</strong>
+          <span>Test technique · FCFA</span>
+        </span>
+      </a>
+
+      <nav id="nav-desktop" class="nav"></nav>
+
+      <div class="sidebar-foot">
+        <span class="mini-label" id="user-picker-label" data-i18n="shell.currentUser">Compte courant</span>
+        <div class="user-picker">
+          <button id="global-user-trigger" class="user-picker-trigger" type="button"
+                  aria-haspopup="listbox" aria-expanded="false" aria-controls="global-user-menu"
+                  aria-labelledby="user-picker-label global-user-name">
+            <span class="up-avatar" id="global-user-initials" aria-hidden="true">—</span>
+            <span class="up-text">
+              <span class="up-name" id="global-user-name">—</span>
+              <span class="up-sub" id="global-user-sub"></span>
+            </span>
+            <span class="up-chev" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <ul id="global-user-menu" class="user-picker-menu" role="listbox"
+              tabindex="-1" aria-labelledby="user-picker-label" hidden></ul>
+        </div>
+        <div class="sidebar-actions">
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Basculer le theme">
+            <span class="icon-slot"></span>
+          </button>
+          <div class="lang-switch" role="group" aria-label="Langue">
+            <button type="button" data-set-lang="fr">FR</button>
+            <button type="button" data-set-lang="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <a class="brand brand-mini" href="/" data-link aria-label="Accueil">
+            <span class="logo" aria-hidden="true">mp</span>
+          </a>
+          <nav id="crumbs" class="crumbs" aria-label="Fil d'Ariane"></nav>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn mobile-only" type="button" data-theme-toggle aria-label="Basculer le theme">
+            <span class="icon-slot"></span>
+          </button>
+          <button class="icon-btn mobile-only lang-toggle" type="button" data-lang-toggle aria-label="Changer de langue">EN</button>
+          <a class="btn btn-primary top-pay desktop-only" href="/paiements/nouveau" data-link>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            <span data-i18n="nav.newPayment">Nouveau paiement</span>
+          </a>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1">
+        <div class="texture" aria-hidden="true"></div>
+        <div class="view-inner" id="view-inner"></div>
+      </main>
+
+    </div>
+
+    <nav id="nav-mobile" class="tabbar" aria-label="Navigation mobile"></nav>
+  </div>
+
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>

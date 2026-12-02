@@ -1,0 +1,8 @@
+target
+data
+.git
+.qoder
+.idea
+.vscode
+*.zip
+*.log

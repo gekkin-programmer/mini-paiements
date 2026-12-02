@@ -6,6 +6,8 @@ avec idempotence, transactions atomiques et journal comptable.
 - **Stack** : Java 17, Spring Boot 3.3, Spring Data JPA, H2 (fichier), Swagger UI, SPA vanilla JS servie par Spring.
 - **Monnaie** : FCFA , montants entiers pas de sous-unité ni de `double`.
 
+**Démo en ligne** : https://mini-paiements-demo-mnw31n-fd287c-186-241-17-115.sslip.io
+
 ## Prérequis
 
 - JDK 17 ou plus (`java -version`).
@@ -27,6 +29,15 @@ L'application démarre sur **http://localhost:8080**.
 | http://localhost:8080/swagger-ui.html | Documentation interactive OpenAPI |
 | http://localhost:8080/v3/api-docs | Contrat OpenAPI (JSON) |
 | http://localhost:8080/h2-console | Console base H2 (JDBC `jdbc:h2:file:./data/payments`, user `sa`, sans mot de passe) |
+
+## Docker
+
+```bash
+docker build -t mini-paiements .
+docker run -d --name mini-paiements -p 8080:8080 -v mini-paiements-data:/app/data mini-paiements
+```
+
+Le volume `/app/data` conserve la base H2 entre les redémarrages.
 
 Les données sont persistées dans `./data/`. Supprimer ce dossier remet la base à zéro.
 Au premier démarrage, deux utilisateurs de démonstration sont créés :

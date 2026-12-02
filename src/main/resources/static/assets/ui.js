@@ -112,19 +112,11 @@ export function identity(name, id) {
     '<span class="who"><strong>' + esc(name) + '</strong><span>' + esc(shortId(id)) + '</span></span></span>';
 }
 
-const STATUS_ICON = {
-  COMPLETED: 'dot',
-  PENDING: 'clock',
-  REJECTED: 'xCircle',
-  FAILED: 'alertTriangle'
-};
+const STATUSES = ['COMPLETED', 'PENDING', 'REJECTED', 'FAILED'];
 
 export function statusPill(status) {
-  const kind = STATUS_ICON[status] ? status : 'PENDING';
-  const mark = STATUS_ICON[kind] === 'dot'
-    ? '<span class="dot" aria-hidden="true"></span>'
-    : icon(STATUS_ICON[kind]);
-  return '<span class="status ' + kind + '">' + mark + esc(t('status.' + kind)) + '</span>';
+  const kind = STATUSES.includes(status) ? status : 'PENDING';
+  return '<span class="status ' + kind + '">' + esc(t('status.' + kind)) + '</span>';
 }
 
 export function emptyState(opts) {

@@ -146,8 +146,6 @@ a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .brand-text strong { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
 .brand-text span { font-size: 10.5px; color: var(--muted-foreground); }
 
-.brand-mini { display: none; padding: 0; }
-
 .nav { display: flex; flex-direction: column; gap: 2px; }
 
 .nav a {
@@ -762,8 +760,6 @@ details.raw pre {
   letter-spacing: .03em;
   white-space: nowrap;
 }
-.status .dot { width: 5px; height: 5px; border-radius: 999px; background: currentColor; }
-.status svg { width: 11px; height: 11px; }
 .status.COMPLETED {
   color: var(--primary);
   border-color: color-mix(in oklab, var(--primary) 32%, var(--border));
@@ -1206,8 +1202,6 @@ a.list-row:hover { background: color-mix(in oklab, var(--muted) 55%, transparent
   .tabbar { display: flex; }
   .topbar { padding: 10px 16px; }
   .view-inner { padding: 24px 16px 96px; }
-  .brand-mini { display: flex; }
-  .brand-mini .logo { width: 30px; height: 30px; border-radius: 8px; font-size: 12px; }
   .toasts { bottom: 140px; left: 16px; right: 16px; width: auto; }
   agentation-toolbar { bottom: 84px; }
   .mobile-only { display: inline-grid !important; }
